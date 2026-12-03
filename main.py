@@ -20,6 +20,7 @@ def main() -> int:
         {"text": "My computer is not working. It's urgent.", "log": []}
     )
     review = build_review_loop().invoke({"draft": "", "attempts": 0, "history": []})
+    print(review)
     refund = build_refund_graph(InMemorySaver()).invoke(
         {
             "request_id": "r-auto",

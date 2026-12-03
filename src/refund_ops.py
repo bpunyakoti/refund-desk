@@ -14,6 +14,7 @@ from typing import TypedDict
 from langgraph.graph import START, END, StateGraph
 from pydantic import BaseModel
 from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.messages import HumanMessage,SystemMessage,AIMessage
 import json
 from fastmcp import FastMCP
 class RefundEstimate(BaseModel):  # replace with a pydantic BaseModel
@@ -66,7 +67,13 @@ def build_conversation(question: str, answer: str, followup: str) -> list:
       3. AIMessage content = answer
       4. HumanMessage content = followup
     """
-    raise NotImplementedError("Implement build_conversation")
+    return [
+    SystemMessage(content="You are a helpful assistant that answers every question with a joke."),
+    HumanMessage(content=question),
+    AIMessage(content=answer),
+    HumanMessage(content=followup)
+    ]
+    #raise NotImplementedError("Implement build_conversation")
 
 
 def refund_prompt(amount: int, reason: str) -> str:
@@ -98,7 +105,7 @@ def apply_tool_result(tool_name: str, args: dict, tool_call_id: str) -> Any:
 
     Set tool_call_id on the ToolMessage.
     """
-    raise NotImplementedError("Implement apply_tool_result")
+    #raise NotImplementedError("Implement apply_tool_result")
 
 class FoodState(TypedDict, total=False):
     city: str

@@ -38,7 +38,7 @@ def estimate_refund(amount: int) -> str:
     fee = round(amount * 0.02, 2)
     net = round(amount - fee, 2)
     return f"Original amount: INR {amount}, illustrative processing fee: INR {fee}, net amount: INR {net}"
-    #raise NotImplementedError("Implement estimate_refund")
+    
 
 
 def estimate_model(amount: int) -> RefundEstimate:
@@ -55,8 +55,7 @@ def estimate_model(amount: int) -> RefundEstimate:
         net=net,
         note="This is a hypothetical 2% processing fee estimate."
     )
-    #raise NotImplementedError("Implement estimate_model")
-
+    
 
 def build_conversation(question: str, answer: str, followup: str) -> list:
     """
@@ -73,8 +72,7 @@ def build_conversation(question: str, answer: str, followup: str) -> list:
     AIMessage(content=answer),
     HumanMessage(content=followup)
     ]
-    #raise NotImplementedError("Implement build_conversation")
-
+    
 
 def refund_prompt(amount: int, reason: str) -> str:
     """
@@ -92,8 +90,7 @@ def refund_prompt(amount: int, reason: str) -> str:
     
     prompt_value = prompt.invoke({"amount": amount, "reason": reason})
     return prompt_value.to_string()
-    #raise NotImplementedError("Implement refund_prompt")
-
+    
 
 def apply_tool_result(tool_name: str, args: dict, tool_call_id: str) -> Any:
     """
@@ -105,8 +102,7 @@ def apply_tool_result(tool_name: str, args: dict, tool_call_id: str) -> Any:
 
     Set tool_call_id on the ToolMessage.
     """
-    #raise NotImplementedError("Implement apply_tool_result")
-
+    
 class FoodState(TypedDict, total=False):
     city: str
     question: str
@@ -151,8 +147,7 @@ def build_food_graph():
     graph.add_edge("answer", END)
 
     return graph.compile()
-    #raise NotImplementedError("Implement build_food_graph")
-
+    
 
 import operator
 from typing import Annotated, Literal, TypedDict    
@@ -225,8 +220,7 @@ def build_support_graph():
     graph.add_edge("normal_support", END)
 
     return graph.compile()
-    #raise NotImplementedError("Implement build_support_graph")
-
+    
 class ReviewState(TypedDict):
     draft: str
     attempts: int
@@ -301,8 +295,7 @@ def build_review_loop():
     )
 
     return graph.compile()
-    #raise NotImplementedError("Implement build_review_loop")
-
+    
 from langgraph.types import interrupt
 class RefundState(TypedDict):
     request_id: str
@@ -441,8 +434,7 @@ def build_refund_graph(checkpointer):
     graph.add_edge("reject_refund", END)
 
     return graph.compile(checkpointer=checkpointer)
-    #raise NotImplementedError("Implement build_refund_graph")
-
+    
 import sqlite3
 from langgraph.checkpoint.sqlite import SqliteSaver
 def make_sqlite_checkpointer(db_path: str):
@@ -454,8 +446,7 @@ def make_sqlite_checkpointer(db_path: str):
     conn = sqlite3.connect(db_path, check_same_thread=False)
     saver = SqliteSaver(conn)
     saver.setup()
-    #raise NotImplementedError("Implement make_sqlite_checkpointer")
-
+    
 
 def build_mcp_server():
     """
@@ -503,4 +494,4 @@ def build_mcp_server():
         return f"Please tell me more about {topic}."
 
     return mcp
-    #raise NotImplementedError("Implement build_mcp_server")
+    

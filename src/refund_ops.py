@@ -91,7 +91,8 @@ def refund_prompt(amount: int, reason: str) -> str:
     prompt_value = prompt.invoke({"amount": amount, "reason": reason})
     return prompt_value.to_string()
     
-
+from typing import Any
+from langchain_core.messages import ToolMessage
 def apply_tool_result(tool_name: str, args: dict, tool_call_id: str) -> Any:
     """
     Run a tool and wrap the result in a ToolMessage.
@@ -102,6 +103,14 @@ def apply_tool_result(tool_name: str, args: dict, tool_call_id: str) -> Any:
 
     Set tool_call_id on the ToolMessage.
     """
+    if tool_name == "add":
+        content = str(int(args["a"]) + int(args["b"]))
+    elif tool_name == "estimate_refund":
+        content = str(estimate_refund(int(args["amount"])))
+    else:
+        raise KeyError(f"Unknown tool: {tool_name}")
+
+    return ToolMessage(content=content, tool_call_id=tool_call_id)
     
 class FoodState(TypedDict, total=False):
     city: str
@@ -437,15 +446,14 @@ def build_refund_graph(checkpointer):
     
 import sqlite3
 from langgraph.checkpoint.sqlite import SqliteSaver
-def make_sqlite_checkpointer(db_path: str):
+def make_sqlite_checkpointer(db_path: str) -> SqliteSaver:
     """
     Return a live SqliteSaver for db_path.
     Use sqlite3.connect(db_path, check_same_thread=False).
     Keep the connection open on the returned saver.
     """
     conn = sqlite3.connect(db_path, check_same_thread=False)
-    saver = SqliteSaver(conn)
-    saver.setup()
+    return SqliteSaver(conn)
     
 
 def build_mcp_server():
